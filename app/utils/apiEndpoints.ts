@@ -119,14 +119,25 @@ export interface UserListItemDtoPagedResult {
   TotalCount?: number
 }
 
+/** 異動欄位值的型別，前端依此格式化顯示 */
+export type ChangeLogValueType = 'text' | 'boolean' | 'datetime' | 'number'
+
+/** 單一欄位的異動明細 */
 export interface FieldChangeDto {
   FieldName?: string | null
+  /** 欄位顯示名稱（後端取自 EF Comment，未設定時同 FieldName） */
+  DisplayName?: string | null
+  ValueType?: ChangeLogValueType | null
   OldValue?: string | null
   NewValue?: string | null
 }
 
+/** 單次異動事件中，某個 Entity 的異動內容 */
 export interface RelatedTableDto {
   EntityName?: string | null
+  /** Entity 顯示名稱（後端取自 EF Comment，未設定時同 EntityName） */
+  EntityDisplayName?: string | null
+  /** Create / Update / Delete */
   Action?: string | null
   FieldChanges?: FieldChangeDto[] | null
 }

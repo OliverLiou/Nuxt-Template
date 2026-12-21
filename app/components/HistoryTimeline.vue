@@ -1,10 +1,12 @@
 <script setup lang="ts">
+import type { RelatedTableDto } from '~/utils/apiEndpoints'
+
 export interface HistoryTimelineEntry {
   id: string
   editorName: string
   editorAvatarUrl?: string
-  changeCount: number
   executeTime?: string
+  changes: RelatedTableDto[]
 }
 
 const props = defineProps<{ items: HistoryTimelineEntry[] }>()

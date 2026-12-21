@@ -1,9 +1,10 @@
 <script setup lang="ts">
 import type { HistoryTimelineEntry } from './HistoryTimeline.vue'
 
-defineProps<{ item: HistoryTimelineEntry }>()
+const props = defineProps<{ item: HistoryTimelineEntry }>()
 defineSlots<{ content?: (props: { item: HistoryTimelineEntry }) => any }>()
 const open = ref(false)
+const summary = computed(() => summarizeChanges(props.item.changes) || '無可顯示的異動')
 </script>
 
 <template>
@@ -11,17 +12,18 @@ const open = ref(false)
     <UButton
       color="neutral"
       variant="outline"
-      class="flex w-full items-center gap-2 rounded-lg"
+      class="flex w-full items-center gap-2.5 rounded-lg px-3 py-2.5 text-left"
     >
-      <UBadge color="info" variant="subtle" class="min-w-0 shrink">
-        <span class="truncate">{{ item.editorName }}</span>
-      </UBadge>
-      <div class="ml-auto flex shrink-0 flex-col items-end gap-1">
-        <UBadge color="warning" variant="subtle" size="sm">異動 {{ item.changeCount }} 筆</UBadge>
-        <UBadge color="neutral" variant="soft" size="sm">
-          {{ formatDate(item.executeTime) || '—' }}
-        </UBadge>
-      </div>
+      <span class="grid min-w-0 flex-1 grid-cols-[3.5rem_minmax(0,1fr)] items-baseline gap-x-2.5 gap-y-1">
+        <span class="text-xs font-normal text-muted">異動內容</span>
+        <span class="truncate text-sm font-semibold text-highlighted" :title="summary">{{ summary }}</span>
+
+        <span class="text-xs font-normal text-muted">操作人員</span>
+        <span class="truncate text-[13px] font-normal text-default">{{ item.editorName }}</span>
+
+        <span class="text-xs font-normal text-muted">操作時間</span>
+        <span class="text-[13px] font-normal text-default tabular-nums">{{ formatDate(item.executeTime) || '—' }}</span>
+      </span>
       <UIcon
         name="i-lucide-chevron-down"
         class="size-5 shrink-0 text-muted transition-transform"
@@ -32,9 +34,7 @@ const open = ref(false)
     <template #content>
       <div class="pt-2">
         <slot name="content" :item="item">
-          <div class="rounded-lg border border-dashed border-accented bg-elevated/50 px-3 py-4 text-sm text-muted">
-            異動內容待提供
-          </div>
+          <HistoryChangeList :tables="item.changes" />
         </slot>
       </div>
     </template>
