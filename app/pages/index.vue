@@ -1,15 +1,15 @@
-<template>
-  <div>{{ $t("pages.index.heading") }}</div>
-</template>
-
 <script setup lang="ts">
-definePageMeta({
-  // middleware: 'auth'
-})
 
-const authStore = useAuthStore()
-const { user, token, isLoggedIn } = storeToRefs(authStore)
-onMounted(() => {
-  // console.log(user.value, token.value, isLoggedIn.value)
+definePageMeta({
+  layout: 'dashboard',
+  title: '首頁',
+  icon: 'i-lucide-house',
+  order: 1
 })
 </script>
+
+<template>
+  <div>
+    <div class="text-3xl">這是首頁內容</div>
+  </div>
+</template>

@@ -1,49 +1,27 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
-import tailwindcss from '@tailwindcss/vite'
-
 export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
-  ssr: true,
   devtools: { enabled: true },
-  app: {
-    head: {
-      title: 'Nuxt-Template',
-    },
-  },
-  modules: ['@nuxtjs/i18n', '@pinia/nuxt', '@nuxt/icon', '@nuxt/ui'],
+  ssr: false,
+  modules: ['@nuxt/ui', '@nuxt/icon', '@pinia/nuxt'],
   css: ['~/assets/css/main.css'],
-  vite: {
-    plugins: [tailwindcss()],
-  },
-  ui: {
-    theme: {
-      defaultVariants: {
-        size: 'lg',
-      },
-    },
-  },
-  i18n: {
-    defaultLocale: 'en',
-    detectBrowserLanguage: false,
-    strategy: 'no_prefix',
-    locales: [
-      { code: 'en', name: 'English', file: 'en.json' },
-      { code: 'zh_TW', name: '繁體中文', file: 'zh_TW.json' },
-    ],
-  },
   runtimeConfig: {
     public: {
-      googleClientId: process.env.GOOGLE_CLIENT_ID,
-      apiBaseUrl: process.env.API_BASE_URL || 'http://localhost:5001',
-    },
+      apiBase: '', // 可以透過 NUXT_PUBLIC_API_BASE 環境變數覆寫
+    }
   },
-  nitro: {
-    routeRules: {
-      '/**': {
-        headers: {
-          'Cross-Origin-Opener-Policy': 'same-origin-allow-popups',
-        },
-      },
-    },
+  vite: {
+    optimizeDeps: {
+      include: [
+        '@vue/devtools-core',
+        '@vue/devtools-kit',
+        'zod'
+      ]
+    }
   },
+  app: {
+    head: {
+      title: 'Nuxt Dashboard Starter'
+    }
+  }
 })
