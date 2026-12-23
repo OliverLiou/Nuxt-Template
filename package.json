@@ -1,5 +1,5 @@
 {
-  "name": "_Nuxt_Template",
+  "name": "nuxt-dashboard-starter",
   "type": "module",
   "private": true,
   "scripts": {

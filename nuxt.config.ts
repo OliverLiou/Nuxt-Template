@@ -21,7 +21,7 @@ export default defineNuxtConfig({
   },
   app: {
     head: {
-      title: 'Dashboard-Template'
+      title: 'Nuxt Dashboard Starter'
     }
   }
 })
